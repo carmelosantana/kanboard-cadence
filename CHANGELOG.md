@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — Unreleased
+## 0.2.0 — 2026-12-19
 
 - Agents can list, create, update, archive and check in your own routines over MCP with `cadence_read` and `cadence_write`. Needs McpServer 0.7.0.
 
