@@ -23,7 +23,18 @@ Weeks run Monday through Sunday in your Kanboard profile time zone, falling back
 | --- | --- | --- | --- |
 | `getMyRoutines` | None | Active routines in creation order. Each has integer `id`, `name`, weekly `target`, distinct day `count` this week, boolean `done` for today and ISO local date `today` | Archived routines, historical dates, other accounts, credentials and tokens |
 
-Use a personal API token. The application-wide token is denied. An agent account sees its own routines. No API writes are available.
+Use a personal API token. The application-wide token is denied. An agent account sees its own routines. JSON-RPC has no writes. Use the MCP tools for those.
+
+## MCP tools
+
+With the [McpServer](https://github.com/carmelosantana/kanboard-mcp-server) plugin 0.7.0 or later, agents can use your routines. Without it nothing changes.
+
+| Tool | Actions | Who |
+| --- | --- | --- |
+| `cadence_read` | `list` | The signed-in account, for its own routines. Read-only tokens may call it. |
+| `cadence_write` | `create`, `update`, `check_in`, `undo_check_in`, `archive`, `restore` | The signed-in account, for its own routines |
+
+An agent account has its own routines and never sees yours. To use your routines with an agent, create a token on your own account. Check-ins count for today in your Kanboard time zone. Routines are never deleted.
 
 ## Storage and privacy
 

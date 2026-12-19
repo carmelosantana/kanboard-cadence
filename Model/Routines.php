@@ -40,7 +40,8 @@ final class Routines extends Base
         return array_values($rows);
     }
 
-    public function save(int $id, string $name, int $target): bool
+    /** @param int|null $saved the row that was written */
+    public function save(int $id, string $name, int $target, ?int &$saved = null): bool
     {
         $name = trim($name);
         $owner = $this->userSession->getId();
@@ -48,10 +49,12 @@ final class Routines extends Base
             return false;
         }
         if ($id === 0) {
-            return $this->db->table('cadence_routines')->insert([
+            $saved = (int) $this->db->table('cadence_routines')->persist([
                 'user_id' => $owner, 'name' => $name, 'target' => $target, 'created_day' => $this->today(),
             ]);
+            return $saved > 0;
         }
+        $saved = $id;
         return $this->owned($id) && $this->db->table('cadence_routines')->eq('user_id', $owner)
             ->eq('id', $id)->update(['name' => $name, 'target' => $target]);
     }

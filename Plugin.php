@@ -3,6 +3,7 @@ namespace Kanboard\Plugin\Cadence;
 
 use Kanboard\Core\Plugin\Base;
 use Kanboard\Plugin\Cadence\Api\Procedure;
+use Kanboard\Plugin\Cadence\Model\McpTools;
 use Kanboard\Plugin\Cadence\Model\Routines;
 
 class Plugin extends Base
@@ -28,6 +29,12 @@ class Plugin extends Base
             'route' => ['CadenceController', 'index', 'plugin' => 'Cadence'],
             'can' => fn (array $user): bool => $this->helper->user->hasAccess('CadenceController', 'index'),
         ]]);
+    }
+
+    /** Local handlers behind mcp-tools.json, called by McpServer when it is installed. */
+    public function getMcpHandlers(): array
+    {
+        return (new McpTools($this->container))->handlers();
     }
 
     public function getPluginName() { return 'Cadence'; }

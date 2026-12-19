@@ -1,7 +1,7 @@
 {
     "name": "Cadence",
     "description": "Track private routines and weekly progress with one-tap check-ins.",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "Carmelo Santana",
     "license": "MIT",
     "homepage": "https://github.com/carmelosantana/kanboard-cadence",
@@ -10,6 +10,7 @@
     "requires": [],
     "recommends": [
         {"plugin":"Harbor","min_version":"2.8.0","reason":"Theme and layout tokens"},
-        {"plugin":"Switchboard","min_version":"1.4.0","reason":"Open Cadence from the command palette"}
+        {"plugin":"Switchboard","min_version":"1.4.0","reason":"Open Cadence from the command palette"},
+        {"plugin":"McpServer","min_version":"0.7.0","reason":"Lets agents read and check in your routines"}
     ]
 }
