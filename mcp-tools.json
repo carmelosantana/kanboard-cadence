@@ -1,0 +1,43 @@
+{
+    "plugin": "Cadence",
+    "version": "0.2.0",
+    "tools": [
+        {
+            "name": "cadence_read",
+            "title": "Cadence routines",
+            "description": "List your own Cadence routines (habits), each with today's check-in, this week's count against its weekly target and the days checked in over the last four weeks. Use it to answer whether a habit was done today, and to find the routine_id that cadence_write needs. Weeks start on Monday in your Kanboard timezone. Routines are private to the signed-in account, so an agent account sees only its own.",
+            "profiles": ["full"],
+            "readTokens": true,
+            "annotations": {"readOnlyHint": true},
+            "argumentSchemas": {
+                "archived": {"type": "boolean", "description": "List archived routines instead of active ones."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 50, "description": "Default 25."},
+                "offset": {"type": "integer", "minimum": 0, "maximum": 1000000, "description": "The next_offset of the previous page."}
+            },
+            "actions": [
+                {"name": "list", "handler": "listRoutines", "params": {"required": [], "optional": ["archived", "limit", "offset"]}, "errors": []}
+            ]
+        },
+        {
+            "name": "cadence_write",
+            "title": "Cadence routine changes",
+            "description": "Create or update your own Cadence routines, check in for today (check_in), undo today's check-in (undo_check_in), archive a routine or restore it. A check-in always counts for today in your Kanboard timezone, never another day, and repeating it changes nothing. Archiving keeps the history. Repeating a create adds a second routine, so list them with cadence_read first. Only the owner can change a routine.",
+            "profiles": ["full"],
+            "annotations": {"readOnlyHint": false},
+            "argumentSchemas": {
+                "routine_id": {"type": "integer", "minimum": 1, "maximum": 2147483647, "description": "The id from cadence_read."},
+                "name": {"type": "string", "maxLength": 80},
+                "target": {"type": "integer", "minimum": 1, "maximum": 7, "description": "Days per week."}
+            },
+            "actions": [
+                {"name": "create", "handler": "createRoutine", "params": {"required": ["name", "target"], "optional": []}, "errors": []},
+                {"name": "update", "handler": "updateRoutine", "params": {"required": ["routine_id"], "optional": ["name", "target"]}, "errors": []},
+                {"name": "check_in", "handler": "checkIn", "params": {"required": ["routine_id"], "optional": []}, "errors": []},
+                {"name": "undo_check_in", "handler": "undoCheckIn", "params": {"required": ["routine_id"], "optional": []}, "errors": []},
+                {"name": "archive", "handler": "archiveRoutine", "params": {"required": ["routine_id"], "optional": []}, "errors": []},
+                {"name": "restore", "handler": "restoreRoutine", "params": {"required": ["routine_id"], "optional": []}, "errors": []}
+            ]
+        }
+    ],
+    "errors": {}
+}
